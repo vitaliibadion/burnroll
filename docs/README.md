@@ -1,23 +1,20 @@
-# BurnRoll public pages
+# BurnRoll public website
 
-Apple requires HTTPS **Privacy Policy** and **Support** URLs. Email alone is not a Support URL.
+Production runs on Cloudflare Pages via Direct Upload, project `burnrollapp`.
 
-This folder is the GitHub Pages site for [`vitaliibadion/burnroll`](https://github.com/vitaliibadion/burnroll).
+- https://burnrollapp.pages.dev/
+- https://burnrollapp.pages.dev/support/
+- https://burnrollapp.pages.dev/privacy/
 
-## URLs
+The existing GitHub Pages site at https://vitaliibadion.github.io/burnroll/ remains available for installed versions. Both copies declare the Cloudflare URLs as canonical. Keep links to local assets relative so both hosts work.
 
-- Privacy Policy: `https://vitaliibadion.github.io/burnroll/privacy/`
-- Support: `https://vitaliibadion.github.io/burnroll/support/`
-- Terms of Use (Apple standard EULA): `https://www.apple.com/legal/internet-services/itunes/dev/stdeula/`
+## Publishing updates
 
-Privacy and Support must describe BurnRoll Pro (Apple billing, trial, restore, cancel) before you submit a version that sells subscriptions. After editing `docs/`, push and wait for GitHub Pages to update.
+From the repository root, package only public assets.
 
-## Publish
+```sh
+mkdir -p .build/pages
+(cd docs && zip -q -r ../.build/pages/burnrollapp.zip index.html home.css styles.css icon.png share.jpg swipe.webp robots.txt sitemap.xml support/index.html privacy/index.html tips/*.mp4 tips/*.jpg)
+```
 
-1. Push `main`, including this `docs/` folder.
-2. On GitHub: **Settings → Pages**.
-3. Source: **Deploy from a branch**.
-4. Branch: `main`, folder: `/docs`.
-5. Wait until the site is live over HTTPS. Open both URLs in a browser before submitting the app.
-
-Do not paste the URLs into App Store Connect until the pages load without a login.
+Upload the ZIP as a production deployment in the Cloudflare Pages project. Verify the homepage, support, privacy, videos and sitemap over HTTPS. Pushing docs to main updates the GitHub Pages fallback only.

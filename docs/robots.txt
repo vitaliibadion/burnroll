@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://burnrollapp.pages.dev/sitemap.xml
